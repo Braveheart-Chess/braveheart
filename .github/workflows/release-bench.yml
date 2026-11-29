@@ -57,7 +57,7 @@ jobs:
           if [ -f "benchmarks/v$version/summary.json" ] || [ -f "benchmarks/v$version/bench.jsonl" ]; then
             echo "v$version is already recorded; nothing to do."
             echo "recorded=true" >> "$GITHUB_OUTPUT"
-          elif git log -1 --format=%s | grep -q '^docs: record v[0-9.]* benchmarks$'; then
+          elif git log -1 --format=%s | grep -qE '^docs(\(bench\))?: record v[0-9.]* benchmarks$'; then
             echo "The head commit is this job's own; nothing to do."
             echo "recorded=true" >> "$GITHUB_OUTPUT"
           fi
@@ -111,5 +111,5 @@ jobs:
           for f in bench.jsonl stats.jsonl perft.jsonl instructions.jsonl summary.json; do
             git diff --cached --name-only | grep -qx "benchmarks/v${VERSION}/$f" || { echo "::error::benchmarks/v${VERSION}/$f is not staged"; exit 1; }
           done
-          git commit -m "docs: record v${VERSION} benchmarks"
+          git commit -m "docs(bench): record v${VERSION} benchmarks"
           git push origin "HEAD:${GITHUB_HEAD_REF}"
