@@ -20,7 +20,7 @@ name: SPRT
 #
 # Where: by default each leg runs on its own dedicated 64-core c8a.16xlarge
 # instance, launched for the job and terminated after it, through
-# jaws's remote-task workflow (its docs/remote-tasks.md).
+# JWall Engineering's remote-task workflow (its docs/remote-tasks.md).
 # The leg's work is ci/strength-task.sh, at the PR's head commit; it plays
 # 60 games at once. The `sprt` profile in jaws.yaml says what
 # the instances are: on demand, since both legs gate and a spot reclamation
@@ -57,7 +57,7 @@ jobs:
   timed:
     name: SPRT (timed)
     if: (contains(github.event.pull_request.labels.*.name, 'sprt') || contains(github.event.pull_request.labels.*.name, 'sprt-quick')) && vars.SPRT_RUNNER != 'github'
-    uses: Jaws-Platform/jaws/.github/workflows/remote-task.yml@v0.80.1
+    uses: JWall-Engineering/platform/.github/workflows/remote-task.yml@live
     with:
       project: braveheart
       script: ci/strength-task.sh
@@ -71,7 +71,7 @@ jobs:
   nodes:
     name: SPRT (fixed nodes)
     if: (contains(github.event.pull_request.labels.*.name, 'sprt') || contains(github.event.pull_request.labels.*.name, 'sprt-quick')) && vars.SPRT_RUNNER != 'github'
-    uses: Jaws-Platform/jaws/.github/workflows/remote-task.yml@v0.80.1
+    uses: JWall-Engineering/platform/.github/workflows/remote-task.yml@live
     with:
       project: braveheart
       script: ci/strength-task.sh
