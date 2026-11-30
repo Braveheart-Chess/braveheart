@@ -43,7 +43,7 @@ members = [
 edition = "2024"
 rust-version = "1.85"
 license = "MIT"
-authors = ["Jimmy Wallace <jimmy.wallace145@gmail.com>"]
+authors = ["JWall Engineering LLC"]
 repository = "https://github.com/Braveheart-Chess/braveheart"
 publish = false
 
