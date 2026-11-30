@@ -1,6 +1,6 @@
 # Contributing
 
-This repo follows the [repository conventions](https://github.com/jwallace145/repository-template/blob/main/repository-conventions.md). The short version: one-line Conventional Commits, every change through a pull request, squash or rebase merges only, releases cut by Release Please, and every search or evaluation change justified by a number.
+This repo follows the [repository conventions](https://github.com/JWall-Engineering/repository-template/blob/main/repository-conventions.md). The short version: one-line Conventional Commits, every change through a pull request, squash or rebase merges only, releases cut by Release Please, and every search or evaluation change justified by a number.
 
 This repository is the engine. Self-play data generation, relabelling and their audits are in [braveheart-selfplay](https://github.com/Braveheart-Chess/braveheart-selfplay), and the NNUE trainer, the `Train` and `GPU smoke` workflows and `nnue-eval` in [braveheart-trainer](https://github.com/Braveheart-Chess/braveheart-trainer); changes to those go to that repository, under its own `CONTRIBUTING.md`. A new net reaches the engine here as an ordinary pull request with its SPRT.
 
@@ -28,7 +28,7 @@ type(scope): subject
 - Breaking changes are marked with `!`, for example `feat(bench)!: drop the legacy bench format`.
 - The only content allowed after the header is a blank line followed by `Co-authored-by: Name <email>` trailers, in any letter case. No body text. Details belong in the PR description.
 
-commitlint enforces this with `@commitlint/config-conventional` plus three local rules in `tools/commitlint/`: `only-coauthor-trailers` fails on any line after the header that is not blank or a `Co-authored-by` trailer, `single-scope` fails on a list such as `feat(a,b)`, and `subject-lowercase` requires a lowercase subject except in Dependabot's fixed `chore(deps): Bump ...`. The fixtures in `tests/commitlint/` show accepted and rejected messages. CI lints every commit in the PR range, so a rebase merge never lands a non-conforming commit on `main`, and lints the PR title through the same config. The standard behind it is the [repository conventions](https://github.com/jwallace145/repository-template/blob/main/repository-conventions.md).
+commitlint enforces this with `@commitlint/config-conventional` plus three local rules in `tools/commitlint/`: `only-coauthor-trailers` fails on any line after the header that is not blank or a `Co-authored-by` trailer, `single-scope` fails on a list such as `feat(a,b)`, and `subject-lowercase` requires a lowercase subject except in Dependabot's fixed `chore(deps): Bump ...`. The fixtures in `tests/commitlint/` show accepted and rejected messages. CI lints every commit in the PR range, so a rebase merge never lands a non-conforming commit on `main`, and lints the PR title through the same config. The standard behind it is the [repository conventions](https://github.com/JWall-Engineering/repository-template/blob/main/repository-conventions.md).
 
 ### Scopes
 
