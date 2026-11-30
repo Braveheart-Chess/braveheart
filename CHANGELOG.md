@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.55.3](https://github.com/Braveheart-Chess/braveheart/compare/v0.55.2...v0.55.3) (2026-11-30)
+
+
+### Documentation
+
+* **repo:** name JWall Engineering LLC as the copyright holder ([#293](https://github.com/Braveheart-Chess/braveheart/issues/293)) ([fcb1fbd](https://github.com/Braveheart-Chess/braveheart/commit/fcb1fbdde82d976133fab566628f0ce4e1160dc1))
+
+### Benchmarks
+
+* bench signature 919,304, instructions per node 4016, search 1.56M NPS, perft 200.04M NPS (pass (63)), fail-high first 87.8%, EBF 1.86, TT hit 55.7%
+* since v0.55.2: fail-high first +0.0 pt, EBF +0.00, instructions per node +0.0%, search NPS −23.1%
+* full history: [docs/benchmarks.md](docs/benchmarks.md)
+
 ## [0.55.2](https://github.com/Braveheart-Chess/braveheart/compare/v0.55.1...v0.55.2) (2026-11-29)
 
 
