@@ -224,7 +224,7 @@ jobs:
           cat sprt.md
           cat sprt.md >> "$GITHUB_STEP_SUMMARY"
       - name: Post the SPRT comment (refreshed on every run)
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           header: sprt
           path: sprt.md
